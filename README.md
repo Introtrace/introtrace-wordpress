@@ -39,7 +39,7 @@ The WordPress side (head hook, settings screen, saving, uninstall) was checked b
 
 ## Before submitting to WordPress.org
 
-- [ ] Set `Contributors:` in `readme.txt` to a real WordPress.org username.
+- [x] `Contributors:` in `readme.txt` is the WordPress.org username `introtrace`.
 - [ ] Confirm `Tested up to:` against the WordPress version you actually tested.
 - [ ] Install and activate on a real site. Check the page source, the settings screen, and an invalid-input save. (Done once on 6.9.4 in Docker; repeat per release.)
 - [ ] Run the [Plugin Check](https://wordpress.org/plugins/plugin-check/) plugin and fix what it reports.
