@@ -7,7 +7,8 @@
  * @package Introtrace
  */
 
-define( 'INTROTRACE_TESTING', true );
+// The plugin files refuse to load outside WordPress; ABSPATH is what they look for.
+define( 'ABSPATH', __DIR__ . '/' );
 
 require __DIR__ . '/../includes/class-introtrace-validator.php';
 require __DIR__ . '/../includes/class-introtrace-snippet.php';

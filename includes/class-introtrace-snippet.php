@@ -8,7 +8,7 @@
  * @package Introtrace
  */
 
-if ( ! defined( 'ABSPATH' ) && ! defined( 'INTROTRACE_TESTING' ) ) {
+if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 

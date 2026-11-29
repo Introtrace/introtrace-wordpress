@@ -2,7 +2,7 @@
 Contributors: introtrace
 Tags: analytics, ad blocker, google analytics, google tag manager, tracking
 Requires at least: 6.0
-Tested up to: 6.9
+Tested up to: 7.1
 Requires PHP: 7.4
 Stable tag: 0.1.0
 License: GPLv2 or later
@@ -43,7 +43,7 @@ On every public page view, the visitor's browser loads the Introtrace script fro
 
 **What data is sent**
 
-The session ID and your organization ID, and for retried requests, the same data the original analytics request carried. Introtrace processes the visitor's IP address to forward the request. Introtrace does not store raw request payloads or IP addresses in its recovery reporting records.
+The session ID and your organization ID, and for retried requests, the same data the original analytics request carried. Each request also shows your site's origin, as browsers send with cross-origin requests. Introtrace processes the visitor's IP address to forward the request. Introtrace does not store raw request payloads or IP addresses in its recovery reporting records.
 
 **Terms and privacy**
 
