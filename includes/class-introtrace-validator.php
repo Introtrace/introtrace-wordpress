@@ -30,6 +30,36 @@ final class Introtrace_Validator {
 	}
 
 	/**
+	 * Reads the organization ID and host out of pasted dashboard text.
+	 *
+	 * Works on the whole script, the script tag, or just the script URL.
+	 *
+	 * @param mixed $value Pasted text.
+	 * @return array{org_id: string, host: string}|null
+	 */
+	public static function extract_from_script( $value ) {
+		if ( ! is_string( $value ) ) {
+			return null;
+		}
+
+		// The dashboard script is inline code that ends with the script URL, so look for the URL anywhere in the text.
+		if ( 1 !== preg_match( '#https?://([A-Za-z0-9.-]+)/\?cid=([A-Za-z0-9_-]{8,64})(?![A-Za-z0-9_%-])#', $value, $match ) ) {
+			return null;
+		}
+
+		$org_id = self::normalize_org_id( $match[2] );
+		$host   = self::normalize_host( $match[1] );
+		if ( null === $org_id || null === $host ) {
+			return null;
+		}
+
+		return array(
+			'org_id' => $org_id,
+			'host'   => $host,
+		);
+	}
+
+	/**
 	 * Returns a bare hostname, the default host for empty input, or null.
 	 *
 	 * Accepts a pasted URL such as https://t.example.com/ and keeps the host.

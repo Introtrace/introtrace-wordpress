@@ -26,6 +26,18 @@ function check( $name, $condition ) {
 	echo "FAIL: {$name}\n";
 }
 
+// 0. The dashboard script, its tag, or its URL gives the ID and host.
+$ok_url = 'https://t.example.com/?cid=abc_123-XYZ';
+$exp    = array( 'org_id' => 'abc_123-XYZ', 'host' => 't.example.com' );
+check( 'extract from url', $exp === Introtrace_Validator::extract_from_script( $ok_url ) );
+check( 'extract from script tag', $exp === Introtrace_Validator::extract_from_script( '<script>' . Introtrace_Snippet::build( $ok_url ) . '</script>' ) );
+check( 'extract from inline code', $exp === Introtrace_Validator::extract_from_script( "(function(){})(window,document,\"{$ok_url}\")\n" ) );
+check( 'extract default host', array( 'org_id' => '3f2c9a10-7b5e-4d2e-9a43-5c1d2e8f7a90', 'host' => 'cdn.introtrace.com' ) === Introtrace_Validator::extract_from_script( '<script>' . Introtrace_Snippet::build( 'https://cdn.introtrace.com/?cid=3f2c9a10-7b5e-4d2e-9a43-5c1d2e8f7a90' ) . '</script>' ) );
+check( 'extract ignores bare id', null === Introtrace_Validator::extract_from_script( 'abc_123-XYZ' ) );
+check( 'extract ignores host only', null === Introtrace_Validator::extract_from_script( 'https://cdn.introtrace.com' ) );
+check( 'extract ignores short id', null === Introtrace_Validator::extract_from_script( 'https://t.example.com/?cid=abc' ) );
+check( 'extract ignores non-string', null === Introtrace_Validator::extract_from_script( array( $ok_url ) ) );
+
 // 1. Output matches the Introtrace dashboard's snippet byte for byte.
 $fixtures = json_decode( file_get_contents( __DIR__ . '/fixtures/snippets.json' ), true );
 check( 'fixtures load', is_array( $fixtures ) && count( $fixtures ) >= 4 );

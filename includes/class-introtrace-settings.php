@@ -81,6 +81,13 @@ final class Introtrace_Settings {
 			'host'    => $current['host'],
 		);
 
+		// A pasted script, tag or URL carries the ID and host. Read it before sanitizing, which strips script tags.
+		$pasted = isset( $input['org_id'] ) ? Introtrace_Validator::extract_from_script( $input['org_id'] ) : null;
+		if ( null !== $pasted ) {
+			$input['org_id'] = $pasted['org_id'];
+			$input['host']   = $pasted['host'];
+		}
+
 		$raw_org = isset( $input['org_id'] ) ? sanitize_text_field( $input['org_id'] ) : '';
 		if ( '' === $raw_org ) {
 			$output['org_id'] = '';
@@ -90,7 +97,7 @@ final class Introtrace_Settings {
 				add_settings_error(
 					self::OPTION,
 					'introtrace_org_id',
-					__( 'That does not look like an Introtrace organization ID, so it was not saved. Copy it from your Introtrace dashboard.', 'introtrace' )
+					__( 'That does not look like an Introtrace organization ID, so it was not saved. Copy the ID, or the whole script, from your Introtrace dashboard.', 'introtrace' )
 				);
 			} else {
 				$output['org_id'] = $org_id;
@@ -191,7 +198,7 @@ final class Introtrace_Settings {
 						<td>
 							<input type="text" id="introtrace-org-id" class="regular-text code" name="<?php echo esc_attr( $name ); ?>[org_id]" value="<?php echo esc_attr( $settings['org_id'] ); ?>" autocomplete="off" spellcheck="false" />
 							<p class="description">
-								<?php esc_html_e( 'Find it in your Introtrace dashboard under Settings.', 'introtrace' ); ?>
+								<?php esc_html_e( 'Find it in your Introtrace dashboard under Settings. You can also paste the whole script from there, and the ID is read from it.', 'introtrace' ); ?>
 								<a href="https://introtrace.net/signup" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'No account yet? Create a free one.', 'introtrace' ); ?></a>
 							</p>
 						</td>

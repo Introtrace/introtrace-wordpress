@@ -92,6 +92,14 @@ expect "empty org id shows the inactive notice" "$(grep -c 'The script is not ac
 save 1 "$GOOD_ORG" ""
 expect "restoring defaults brings the script back" "$(urlin)" "https://cdn.introtrace.com/?cid=$GOOD_ORG"
 
+# Pasting the whole dashboard script fills in the ID and host.
+PASTED=$(python3 -c 'import json; print("<script>" + json.load(open("tests/fixtures/snippets.json"))["https://t.example.com/?cid=abc_123-XYZ"] + "</script>")')
+save 1 "$PASTED" ""
+expect "pasted script sets org id and host" "$(urlin)" "https://t.example.com/?cid=abc_123-XYZ"
+expect "pasted script is not stored as the id" "$(grep -o 'introtrace_settings\[org_id\]" value="[^"]*"' "$STATE/save.html" | sed 's/.*value="//;s/"//')" "abc_123-XYZ"
+
+save 1 "$GOOD_ORG" ""
+
 # Uninstall cleanup.
 wpc eval 'define("WP_UNINSTALL_PLUGIN", true); include WP_PLUGIN_DIR . "/introtrace/uninstall.php"; echo get_option("introtrace_settings", "REMOVED");' | grep -q REMOVED && ok || bad "uninstall removes the option"
 

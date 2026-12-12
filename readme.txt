@@ -4,7 +4,7 @@ Tags: analytics, ad blocker, google analytics, google tag manager, tracking
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.1.1
+Stable tag: 0.1.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -57,7 +57,7 @@ You are responsible for having consent where the law requires it, and for descri
 
 1. Upload the plugin and activate it, or install it from the Plugins screen.
 2. Go to Settings > Introtrace.
-3. Enter your organization ID from the Introtrace dashboard and save.
+3. Paste your organization ID, or the whole script, from the Introtrace dashboard and save. The ID is read from the script.
 4. Visit your site and check the page source. The script appears near the top of the head.
 
 == Frequently Asked Questions ==
@@ -68,7 +68,7 @@ No. The script stores one random session ID in the browser's session storage, wh
 
 = Where do I find my organization ID? =
 
-In your Introtrace dashboard under Settings. You can create a free account at https://introtrace.net/signup.
+In your Introtrace dashboard under Settings. It is also inside the script shown there, so you can paste the whole script into the plugin and it reads the ID for you. You can create a free account at https://introtrace.net/signup.
 
 = Does it work with my cookie banner? =
 
@@ -84,6 +84,9 @@ Deactivate and delete the plugin. Your analytics setup is unchanged. Deleting th
 
 == Changelog ==
 
+= 0.1.2 =
+* You can paste the whole script from the Introtrace dashboard into the Organization ID field. The ID and any custom domain are read from it.
+
 = 0.1.1 =
 * The script now opts out of caching and optimization plugins that delay or defer scripts, so it runs at the start of the page.
 
@@ -91,6 +94,9 @@ Deactivate and delete the plugin. Your analytics setup is unchanged. Deleting th
 * Initial release.
 
 == Upgrade Notice ==
+
+= 0.1.2 =
+Makes setup easier: paste the script from your dashboard and the plugin reads your organization ID.
 
 = 0.1.1 =
 Stops caching and optimization plugins from delaying the Introtrace script until the visitor interacts with the page.

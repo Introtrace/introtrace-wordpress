@@ -3,7 +3,7 @@
  * Plugin Name:       Introtrace
  * Plugin URI:        https://github.com/Introtrace/introtrace-wordpress
  * Description:       Adds the Introtrace script to your site so analytics requests blocked by ad blockers can be recovered.
- * Version:           0.1.1
+ * Version:           0.1.2
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Introtrace
@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'INTROTRACE_VERSION', '0.1.1' );
+define( 'INTROTRACE_VERSION', '0.1.2' );
 define( 'INTROTRACE_FILE', __FILE__ );
 
 require_once __DIR__ . '/includes/class-introtrace-validator.php';
