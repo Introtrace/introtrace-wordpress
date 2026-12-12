@@ -2,9 +2,9 @@
 Contributors: introtrace
 Tags: analytics, ad blocker, google analytics, google tag manager, tracking
 Requires at least: 6.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.1.0
+Stable tag: 0.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -84,5 +84,13 @@ Deactivate and delete the plugin. Your analytics setup is unchanged. Deleting th
 
 == Changelog ==
 
+= 0.1.1 =
+* The script now opts out of caching and optimization plugins that delay or defer scripts, so it runs at the start of the page.
+
 = 0.1.0 =
 * Initial release.
+
+== Upgrade Notice ==
+
+= 0.1.1 =
+Stops caching and optimization plugins from delaying the Introtrace script until the visitor interacts with the page.

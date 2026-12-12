@@ -42,7 +42,35 @@ final class Introtrace_Frontend {
 		// Adds the site's CSP nonce when one is configured.
 		wp_print_inline_script_tag(
 			Introtrace_Snippet::build( $url ),
-			array( 'id' => 'introtrace-bootstrap' )
+			array_merge( array( 'id' => 'introtrace-bootstrap' ), self::optimizer_opt_outs() )
+		);
+	}
+
+	/**
+	 * Attributes that tell caching and optimization plugins to leave the script alone.
+	 *
+	 * The script has to run at the start of the page. Plugins that delay, defer,
+	 * combine or move scripts (Easy Optimizer, WP Rocket, LiteSpeed, Autoptimize,
+	 * Cloudflare Rocket Loader and others) would otherwise hold it back until the
+	 * visitor interacts, and it would miss what it exists to catch.
+	 *
+	 * @return array<string, string|bool>
+	 */
+	private static function optimizer_opt_outs() {
+		return array(
+			'data-cfasync'             => 'false',
+			'data-no-optimize'         => '1',
+			'data-no-defer'            => '1',
+			'data-noptimize'           => '1',
+			'nowprocket'               => true,
+			'data-wpfc-render'         => 'false',
+			'data-jetpack-boost'       => 'ignore',
+			'nitro-exclude'            => true,
+			'data-pagespeed-no-defer'  => true,
+			'data-wpmeteor-nooptimize' => 'true',
+			'data-dont-merge'          => true,
+			'data-no-delay-js'         => true,
+			'data-loading-method'      => 'skip',
 		);
 	}
 }

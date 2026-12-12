@@ -51,6 +51,9 @@ assert m.group(1).strip() == exp, "body differs from dashboard snippet"
 pos = head.rfind('<script', 0, head.index('id="introtrace-bootstrap"'))
 before = re.findall(r'<(?:script|link|style)\b', head[:pos])
 assert not before, "found %d script/link/style tags before ours" % len(before)
+tag = re.search(r'<script[^>]*id="introtrace-bootstrap"[^>]*>', head).group(0)
+for a in ('data-cfasync="false"', 'data-no-optimize="1"', 'data-no-defer="1"', 'nowprocket', 'data-no-delay-js'):
+    assert a in tag, "missing optimizer opt-out: " + a
 PY
 [ $? -eq 0 ] && ok
 
