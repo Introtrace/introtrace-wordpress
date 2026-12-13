@@ -68,7 +68,7 @@ No. The script stores one random session ID in the browser's session storage, wh
 
 = Where do I find my organization ID? =
 
-In your Introtrace dashboard under Settings. It is also inside the script shown there, so you can paste the whole script into the plugin and it reads the ID for you. You can create a free account at https://introtrace.net/signup.
+Open the WordPress tab where your Introtrace dashboard shows the install script, and copy your organization ID from there. It is also inside the script on the HTML snippet tab, so you can paste the whole script into the plugin and it reads the ID for you. You can create a free account at https://introtrace.net/signup.
 
 = Does it work with my cookie banner? =
 
@@ -86,6 +86,7 @@ Deactivate and delete the plugin. Your analytics setup is unchanged. Deleting th
 
 = 0.1.2 =
 * You can paste the whole script from the Introtrace dashboard into the Organization ID field. The ID and any custom domain are read from it.
+* The settings text now points to the WordPress tab in the dashboard, where the organization ID has a copy button.
 
 = 0.1.1 =
 * The script now opts out of caching and optimization plugins that delay or defer scripts, so it runs at the start of the page.

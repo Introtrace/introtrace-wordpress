@@ -198,7 +198,7 @@ final class Introtrace_Settings {
 						<td>
 							<input type="text" id="introtrace-org-id" class="regular-text code" name="<?php echo esc_attr( $name ); ?>[org_id]" value="<?php echo esc_attr( $settings['org_id'] ); ?>" autocomplete="off" spellcheck="false" />
 							<p class="description">
-								<?php esc_html_e( 'Find it in your Introtrace dashboard under Settings. You can also paste the whole script from there, and the ID is read from it.', 'introtrace' ); ?>
+								<?php esc_html_e( 'Open the WordPress tab in your Introtrace dashboard and copy your organization ID. You can also paste the whole script from the HTML snippet tab, and the ID is read from it.', 'introtrace' ); ?>
 								<a href="https://introtrace.net/signup" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'No account yet? Create a free one.', 'introtrace' ); ?></a>
 							</p>
 						</td>
