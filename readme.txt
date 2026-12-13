@@ -87,6 +87,7 @@ Deactivate and delete the plugin. Your analytics setup is unchanged. Deleting th
 = 0.1.2 =
 * You can paste the whole script from the Introtrace dashboard into the Organization ID field. The ID and any custom domain are read from it.
 * The settings text now points to the WordPress tab in the dashboard, where the organization ID has a copy button.
+* The Recovery domain field is marked optional and starts empty. Leaving it empty uses the shared domain.
 
 = 0.1.1 =
 * The script now opts out of caching and optimization plugins that delay or defer scripts, so it runs at the start of the page.

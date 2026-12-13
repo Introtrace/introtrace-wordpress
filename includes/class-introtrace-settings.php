@@ -204,10 +204,10 @@ final class Introtrace_Settings {
 						</td>
 					</tr>
 					<tr>
-						<th scope="row"><label for="introtrace-host"><?php esc_html_e( 'Recovery domain', 'introtrace' ); ?></label></th>
+						<th scope="row"><label for="introtrace-host"><?php esc_html_e( 'Recovery domain', 'introtrace' ); ?> <span class="description"><?php esc_html_e( '(optional)', 'introtrace' ); ?></span></label></th>
 						<td>
-							<input type="text" id="introtrace-host" class="regular-text code" name="<?php echo esc_attr( $name ); ?>[host]" value="<?php echo esc_attr( $settings['host'] ); ?>" spellcheck="false" placeholder="<?php echo esc_attr( Introtrace_Validator::DEFAULT_HOST ); ?>" />
-							<p class="description"><?php esc_html_e( 'Leave the default unless you set up a custom subdomain on a paid plan. Use the hostname only, like t.example.com.', 'introtrace' ); ?></p>
+							<input type="text" id="introtrace-host" class="regular-text code" name="<?php echo esc_attr( $name ); ?>[host]" value="<?php echo esc_attr( Introtrace_Validator::DEFAULT_HOST === $settings['host'] ? '' : $settings['host'] ); ?>" spellcheck="false" placeholder="<?php echo esc_attr( Introtrace_Validator::DEFAULT_HOST ); ?>" />
+							<p class="description"><?php esc_html_e( 'Optional. Leave this empty to use the shared domain, cdn.introtrace.com. Fill it in only if you set up a custom subdomain on a paid plan, using the hostname only, like t.example.com.', 'introtrace' ); ?></p>
 						</td>
 					</tr>
 					<tr>

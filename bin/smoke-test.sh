@@ -68,6 +68,8 @@ curl -s -c "$JAR" -b "$JAR" -o /dev/null -H "Cookie: wordpress_test_cookie=WP%20
 
 page=$(curl -s -b "$JAR" "$BASE/wp-admin/options-general.php?page=introtrace")
 expect "settings screen shows saved org id" "$(echo "$page" | grep -o 'introtrace_settings\[org_id\]" value="[^"]*"' | sed 's/.*value="//;s/"//')" "$GOOD_ORG"
+expect "recovery domain shows empty when it is the default" "$(echo "$page" | grep -o 'introtrace_settings\[host\]" value="[^"]*"' | sed 's/.*value="//;s/"//')" ""
+expect "recovery domain is marked optional" "$(echo "$page" | grep -c '(optional)')" "1"
 expect "settings screen reports active" "$(echo "$page" | grep -c 'The script is active on your public pages')" "1"
 expect "settings screen previews the script" "$(echo "$page" | grep -c 'readonly="readonly"')" "1"
 if [ "$(curl -s -b "$JAR" "$BASE/wp-admin/privacy-policy-guide.php" | grep -c 'Introtrace')" -ge 1 ]; then ok; else bad "privacy guide includes suggested text"; fi
