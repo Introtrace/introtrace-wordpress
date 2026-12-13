@@ -207,7 +207,7 @@ final class Introtrace_Settings {
 						<th scope="row"><label for="introtrace-host"><?php esc_html_e( 'Recovery domain', 'introtrace' ); ?> <span class="description"><?php esc_html_e( '(optional)', 'introtrace' ); ?></span></label></th>
 						<td>
 							<input type="text" id="introtrace-host" class="regular-text code" name="<?php echo esc_attr( $name ); ?>[host]" value="<?php echo esc_attr( Introtrace_Validator::DEFAULT_HOST === $settings['host'] ? '' : $settings['host'] ); ?>" spellcheck="false" placeholder="<?php echo esc_attr( Introtrace_Validator::DEFAULT_HOST ); ?>" />
-							<p class="description"><?php esc_html_e( 'Optional. Leave this empty to use the shared domain, cdn.introtrace.com. Only fill it in if you set up your own subdomain on a paid plan, for example stats.yoursite.com.', 'introtrace' ); ?></p>
+							<p class="description"><?php esc_html_e( 'Optional. Leave this empty to use the shared domain, cdn.introtrace.com. To use your own subdomain, for example stats.yoursite.com, you need a paid plan, a CNAME record for it, and the domain added in your Introtrace dashboard. Enter it here once it shows as active there.', 'introtrace' ); ?></p>
 						</td>
 					</tr>
 					<tr>

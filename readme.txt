@@ -76,7 +76,7 @@ Your consent plugin and tag setup still decide what your analytics tags send. In
 
 = Can I use my own domain for the script? =
 
-On a paid plan you can set up a custom subdomain. Enter its hostname under Recovery domain. This gives requests a first-party hostname. It doesn't guarantee that every blocker will allow them.
+On a paid plan you can set up a custom subdomain. Create a CNAME record for it and add the domain in your Introtrace dashboard first, then enter its hostname under Recovery domain once it shows as active. This gives requests a first-party hostname. It doesn't guarantee that every blocker will allow them.
 
 = How do I remove it? =
 
